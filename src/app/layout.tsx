@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Header from "../components/Header/index";
 
 const inter = Inter({
     variable: "--font",
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html
-        lang="pt-BR"
-        className={`${inter.variable} h-full antialiased`}
-        >
-        <body className="min-h-full flex flex-col">{children}</body>
+        <html lang="pt-BR" className={`${inter.variable} h-full antialiased`}>
+            <body className="min-h-full flex flex-col">
+                <Header />
+                {children}
+            </body>
         </html>
     );
 }
