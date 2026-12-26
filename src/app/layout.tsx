@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang="pt-BR" className={`${inter.variable} antialiased min-h-screen flex flex-col`}>
-            <body className="min-h-full flex flex-col">
+        <html lang="pt-BR" className={`${inter.variable} antialiased`}>
+            <body className=" min-h-screen flex flex-col">
                 <Header />
                 {children}
                 <Footer />
