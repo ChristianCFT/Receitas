@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
@@ -12,6 +13,17 @@ export default function Home() {
 
                 <Link className="bg-orange-600 hover:bg-orange-700 transition-colors text-white font-bold rounded-lg px-3 py-2 drop-shadow-lg" href="/receitas">
                     Ver todas as receitas 
+                </Link>
+            </section>
+
+            {/* Receitas em destaque */}
+            <section>
+                <h2>Receitas em destaque</h2>
+
+                {/* Cards de receitas */}
+                <Link href="/receitas">
+                    Ver todas as receitas
+                    <ChevronRight />
                 </Link>
             </section>
         </div>
