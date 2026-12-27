@@ -10,7 +10,7 @@ export default function Home() {
                 <h1 className="text-5xl font-bold">Receitas deliciosas</h1>
                 <p className="text-xl">Descubra receitas simples e saborosas para todas as ocasiões!</p>
 
-                <Link className="bg-orange-600 text-white font-bold rounded-lg px-3 py-2" href="/receitas">
+                <Link className="bg-orange-600 hover:bg-orange-700 transition-colors text-white font-bold rounded-lg px-3 py-2 drop-shadow-lg" href="/receitas">
                     Ver todas as receitas 
                 </Link>
             </section>
