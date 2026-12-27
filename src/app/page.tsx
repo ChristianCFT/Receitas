@@ -6,11 +6,11 @@ export default function Home() {
         <div className="conatiner mx-auto">
             {/* Seção Hero */}
 
-            <section>
-                <h1>Receitas deliciosas</h1>
-                <p>Descubra receitas simples e saborosas para todas as ocasiões!</p>
+            <section className="flex flex-col gap-4 items-center bg-orange-50 py-10">
+                <h1 className="text-5xl font-bold">Receitas deliciosas</h1>
+                <p className="text-xl">Descubra receitas simples e saborosas para todas as ocasiões!</p>
 
-                <Link href="/receitas">
+                <Link className="bg-orange-600 text-white font-bold rounded-lg px-3 py-2" href="/receitas">
                     Ver todas as receitas 
                 </Link>
             </section>
