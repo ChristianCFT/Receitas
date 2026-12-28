@@ -20,7 +20,7 @@ export default function Home() {
             <section className="flex flex-col gap-4 items-center py-12">
                 <h2 className="text-lg font-bold">Receitas em destaque</h2>
 
-                {/* Cards de receitas */}
+                {/* TODO: Cards de receitas */}
                 <Link className="flex text-orange-500 hover:text-orange-700 transition-colors" href="/receitas">
                     Ver todas as receitas
                     <ChevronRight />
