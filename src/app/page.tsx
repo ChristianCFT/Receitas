@@ -1,7 +1,11 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { recipes } from "../lib/data";
+import RecipeCard from "../components/RecipeCard";
 
 export default function Home() {
+    const featureRecipes = recipes.slice(0, 3)
+
   return (
     <main className="grow">
         <div className="conatiner mx-auto">
@@ -20,7 +24,12 @@ export default function Home() {
             <section className="flex flex-col gap-4 items-center py-12">
                 <h2 className="text-lg font-bold">Receitas em destaque</h2>
 
-                {/* TODO: Cards de receitas */}
+                <div className="flex w-full gap-8">
+                    {featureRecipes.map((recipe) =>[
+                        <RecipeCard key={recipe.id} recipe={recipe}/>
+                    ])}
+                </div>
+
                 <Link className="flex text-orange-500 hover:text-orange-700 transition-colors" href="/receitas">
                     Ver todas as receitas
                     <ChevronRight />
