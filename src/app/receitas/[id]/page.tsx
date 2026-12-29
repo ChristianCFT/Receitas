@@ -1,45 +1,64 @@
+import { recipes } from "@/src/lib/data";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
-export default function ReceitaPage(){
-    return(
+export function generateStaticParams() {
+    return recipes.map((recipe) => ({ id: recipe.id }));
+}
+
+interface RecipePageProps {
+    params: Promise<{ 
+        id: string 
+    }>;
+}
+
+export default async function ReceitaPage({ params }: RecipePageProps) {
+    const { id } = await params;
+    const recipe = recipes.find((recipe) => recipe.id === id);
+
+    if (!recipe) {
+        return notFound();
+    }
+
+    return (
         <main className="grow py-8">
             <div className="container mx-auto">
-                <Link className="flex text-orange-500 hover:text-orange-700" href="receitas">
-                    <ChevronLeft/>
+                <Link className="flex text-orange-500 hover:text-orange-700 mb-6" href="/receitas">
+                    <ChevronLeft />
                     Voltar para receitas
                 </Link>
 
-                <section>
-                    {/* imagem de capa da receita */}
+                <section className="rounded-lg overflow-hidden shadow-md">
                     <div className="relative h-96 w-full">
                         <Image
-                            src=""
+                            src={recipe.image}
                             fill
-                            alt="Título da receita"
+                            alt={recipe.title}
+                            className="object-cover"
                         />
-                        <div>
-                            {/* descrição da receita */}
-                            <h1>Título da receita</h1>
-                            <p>Descrição</p>
+                    </div>
 
-                            {/* Informações de preparo */}
+                    <div className="flex flex-col gap-6 p-6">
+                        {/* título e descrição */}
+                        <div>
+                            <h1 className="text-3xl font-bold">{recipe.title}</h1>
+                            <p>{recipe.description}</p>
+                        </div>
+                        <div className="grid grid-cols-2">
                             <div>
-                                {/* TODO: componentes de info */}
+                                <h2 className="text-xl font-bold mb-4">Ingredientes</h2>
+                                <ul className="list-disc list-inside space-y-2">
+                                {recipe.ingredients.map((ingredient, index) => (
+                                    <li key={index} className="marker:text-orange-500">{ingredient}</li>
+                                ))}
+                                </ul>
                             </div>
                             
                             {/* colunas */}
                             <div>
-                                {/* coluna dos ingredientes */}
-                                <div>
-
-                                </div>
-
-                                {/* coluna do preparo */}
-                                <div>
-                                    {/* TODO: componente de passo de preparo */}
-                                </div>
+                                <h2 className="text-xl font-bold mb-4">Modo de Preparo</h2>
                             </div>
                         </div>
                     </div>
