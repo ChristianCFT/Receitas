@@ -24,7 +24,7 @@ export default function Home() {
             <section className="flex flex-col gap-4 items-center py-12">
                 <h2 className="text-lg font-bold">Receitas em destaque</h2>
 
-                <div className="flex w-full gap-8">
+                <div className="flex justify-center w-full gap-8">
                     {featureRecipes.map((recipe) =>[
                         <RecipeCard key={recipe.id} recipe={recipe}/>
                     ])}

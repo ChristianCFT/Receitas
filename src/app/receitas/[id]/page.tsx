@@ -1,4 +1,5 @@
 import InfoPill from "@/src/components/InfoPill";
+import PreparationStep from "@/src/components/PreparationStep";
 import { recipes } from "@/src/lib/data";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
@@ -54,7 +55,7 @@ export default async function ReceitaPage({ params }: RecipePageProps) {
                             <InfoPill title="Porções" info={recipe.servings} />
                             <InfoPill title="Categoria" info={recipe.category} />
                         </div>
-
+                        
                         <div className="grid grid-cols-2">
                             <div>
                                 <h2 className="text-xl font-bold mb-4">Ingredientes</h2>
@@ -64,10 +65,14 @@ export default async function ReceitaPage({ params }: RecipePageProps) {
                                 ))}
                                 </ul>
                             </div>
-                            
-                            {/* colunas */}
+
                             <div>
                                 <h2 className="text-xl font-bold mb-4">Modo de Preparo</h2>
+                                <ol className="space-y-4">
+                                    {recipe.instructions.map((instruction, index) => (
+                                        <PreparationStep key={index} index={index + 1} description={instruction} />
+                                    ))}
+                                </ol>
                             </div>
                         </div>
                     </div>
